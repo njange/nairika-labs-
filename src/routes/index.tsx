@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowDownRight, ArrowUpRight, Check, Menu, MoveRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check, MoveRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import heroImage from "../assets/nairika-team-hero.jpg";
 import studioImage from "../assets/nairika-studio.jpg";
+import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { contactSchema, submitContactEnquiry } from "../lib/contact.functions";
 import { services } from "../lib/services";
 
@@ -20,40 +21,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>;
-}
-
-function Header() {
-  return (
-    <header className="site-header">
-      <a className="brand" href="#top" aria-label="Nairika Labs home"><BrandMark /><span>Nairika Labs</span></a>
-      <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-        <a href="#about">Studio</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
-      </nav>
-      <a className="header-cta hidden sm:inline-flex" href="#contact">Start a project <ArrowUpRight size={17} /></a>
-      <button className="menu-button sm:hidden" aria-label="Open menu"><Menu size={22} /></button>
-    </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-top">
-        <div className="footer-intro">
-          <a className="brand footer-brand" href="#top"><BrandMark /><span>Nairika Labs Services</span></a>
-          <p>Technology shaped around your ambition, supported beyond launch.</p>
-        </div>
-        <div className="footer-column"><strong>Explore</strong><a href="#about">Studio</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#contact">Contact</a></div>
-        <div className="footer-column"><strong>Services</strong>{services.map((service) => <Link key={service.slug} to="/services/$serviceId" params={{ serviceId: service.slug }}>{service.title}</Link>)}</div>
-        <div className="footer-column"><strong>Talk to us</strong><a href="mailto:consult@nairika.co.ke">consult@nairika.co.ke</a><span>Nairobi, Kenya</span><span>Available worldwide</span></div>
-      </div>
-      <div className="footer-bottom"><span>© 2026 Nairika Labs Services</span><span>Build with clarity. Grow with confidence.</span><a href="#top">Back to top ↑</a></div>
-    </footer>
-  );
-}
 
 function Index() {
   const submitEnquiry = useServerFn(submitContactEnquiry);
@@ -94,7 +61,7 @@ function Index() {
 
   return (
     <main className="overflow-hidden bg-background text-foreground">
-      <Header />
+      <SiteHeader />
       <section id="top" className="hero">
         <img src={heroImage} alt="Nairika Labs team collaborating in a bright technology studio" width={1600} height={1104} />
         <div className="hero-shade" /><div className="hero-gridlines" />
@@ -157,7 +124,7 @@ function Index() {
           {formMessage ? <p className={`form-message ${formStatus}`} role="status" aria-live="polite">{formMessage}</p> : null}
         </form>
       </section>
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

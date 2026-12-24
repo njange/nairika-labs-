@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Menu } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { BrandMark, SiteHeader } from "../components/site-chrome";
 import { getService, services } from "../lib/services";
 
 export const Route = createFileRoute("/services/$serviceId")({
@@ -17,8 +18,6 @@ export const Route = createFileRoute("/services/$serviceId")({
   component: ServicePage,
 });
 
-function BrandMark() { return <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>; }
-
 function ServicePage() {
   const { serviceId } = Route.useParams();
   const service = getService(serviceId);
@@ -31,12 +30,7 @@ function ServicePage() {
 
   return (
     <main className="service-page">
-      <header className="site-header service-header">
-        <Link className="brand" to="/" aria-label="Nairika Labs home"><BrandMark /><span>Nairika Labs</span></Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation"><Link to="/" hash="about">Studio</Link><Link to="/" hash="services">Services</Link><Link to="/" hash="process">Process</Link><Link to="/" hash="contact">Contact</Link></nav>
-        <Link className="header-cta hidden sm:inline-flex" to="/" hash="contact">Start a project <ArrowUpRight size={17} /></Link>
-        <button className="menu-button sm:hidden" aria-label="Open menu"><Menu size={22} /></button>
-      </header>
+      <SiteHeader />
 
       <section className="service-hero section-pad">
         <Link className="back-link" to="/" hash="services"><ArrowLeft size={17} /> All services</Link>
