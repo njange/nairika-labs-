@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import heroImage from "../assets/nairika-team-hero.jpg";
 import studioImage from "../assets/nairika-studio.jpg";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
+import { WorkPreview } from "../components/work";
 import { contactSchema, submitContactEnquiry } from "../lib/contact.functions";
 import { services } from "../lib/services";
 
@@ -98,6 +99,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <WorkPreview />
 
       <section id="process" className="process-section section-pad">
         <div className="process-head"><div><p className="section-label"> How we work </p><h2>Clear steps.<br /><em>Better outcomes.</em></h2></div><p>There are no black boxes. You see the work, understand the decisions and shape the result with us from beginning to end.</p></div>

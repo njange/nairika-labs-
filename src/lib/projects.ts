@@ -23,6 +23,8 @@ export type Project = {
   brief: string;
   built: string[];
   live: string;
+  /** Shown large in the home-page preview. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -99,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: "githuo-law",
+    featured: true,
     name: "Githuo & Company Advocates",
     category: "Legal: property and immigration",
     headline: "A Malindi law firm’s website in English and Italian",
