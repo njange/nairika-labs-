@@ -1,7 +1,9 @@
 import githuoLawImage from "../assets/work/githuo-law.webp";
 import mosiNaturalsImage from "../assets/work/mosi-naturals.webp";
+import mtaaniWifiImage from "../assets/work/mtaani-wifi.webp";
 import primeWatchesImage from "../assets/work/prime-watches.webp";
 import robertsCollectionsImage from "../assets/work/roberts-collections.webp";
+import thediAdvisorsImage from "../assets/work/thedi-advisors.webp";
 
 export type Project = {
   slug: string;
@@ -14,9 +16,10 @@ export type Project = {
   /** Intro under the case-study heading. */
   lead: string;
   tags: string[];
-  /** Screenshot of the live home page, 1200x750. */
+  /** Screenshot of the live site, 1200x750. */
   image: string;
   url: string;
+  /** Shown in the browser frame and after "Visit". Use a name if the address is not presentable. */
   domain: string;
   location: string;
   languages: string;
@@ -27,6 +30,7 @@ export type Project = {
   featured?: boolean;
 };
 
+/** The home page shows the featured project and the first three others. */
 export const projects: Project[] = [
   {
     slug: "prime-watches",
@@ -51,6 +55,54 @@ export const projects: Project[] = [
       "Pages for watch repairs, delivery, returns and directions to the shop, plus a blog of watch guides.",
     ],
     live: "The store is live at primewatches.co.ke. Customers can choose a watch online, order it on WhatsApp and pay when it arrives, or collect it from the shop.",
+  },
+  {
+    slug: "thedi-advisors",
+    name: "Thedi Advisors",
+    category: "Finance: planning and coaching",
+    headline: "A financial advisor’s website that sells her services online",
+    summary:
+      "A website for a Nairobi financial advisor, selling planning packages, masterclasses and a budget tracker through M-Pesa.",
+    lead: "Clients can book a planning package, watch a recorded masterclass or download a budget tracker, and pay for it with M-Pesa on the site.",
+    tags: ["M-Pesa payments", "Online classes", "Digital downloads"],
+    image: thediAdvisorsImage,
+    url: "https://www.thediadvisors.co.ke/",
+    domain: "thediadvisors.co.ke",
+    location: "Nairobi, Kenya",
+    languages: "English",
+    brief:
+      "Thedi Advisors offers financial planning to individuals, couples, businesses, companies and chamas. The site needed to set out what each group can buy, take payment online, and give people who aren’t ready to buy an easy first step.",
+    built: [
+      "Planning packages for individuals, businesses, companies and chamas, with prices, M-Pesa checkout and the option to gift a voucher.",
+      "A masterclass library where visitors watch a free preview, then pay to unlock the full recording.",
+      "A budget tracker in Excel that customers can preview, pay for with M-Pesa and download straight away.",
+      "A booking link for a free discovery call, plus client reviews and a guide to savings, investment and insurance options.",
+    ],
+    live: "The site is live at thediadvisors.co.ke, where clients can book a free call, choose a package or buy a masterclass.",
+  },
+  {
+    slug: "mtaani-wifi",
+    name: "Mtaani Wi-Fi",
+    category: "Software: Wi-Fi billing",
+    headline: "Billing software that sells Wi‑Fi by the hour",
+    summary:
+      "A billing portal that sells Wi-Fi by the hour, day, week or month, paid for with M-Pesa.",
+    lead: "Customers pick a plan, pay with M-Pesa and get online. If they lose the connection, their payment code gets them back on.",
+    tags: ["Billing system", "M-Pesa payments", "Self-service reconnect"],
+    image: mtaaniWifiImage,
+    url: "https://wifi-portal-production-f060.up.railway.app/plans",
+    domain: "Mtaani Wi-Fi portal",
+    location: "Kenya",
+    languages: "English",
+    brief:
+      "Mtaani Wi-Fi sells internet access in small amounts, from KES 10 for an hour. Sales that size only work if customers can choose, pay and reconnect by themselves, from the phone they want to get online with.",
+    built: [
+      "A plans page with seven unlimited packages, from one hour to 30 days, each with its price up front.",
+      "M-Pesa payment in a single step: choose a plan, enter a phone number and pay.",
+      "A reconnect option that uses the M-Pesa code to restore a package that has been paid for and hasn’t expired.",
+      "A support number at the top of the page for anyone who has paid but can’t get online.",
+    ],
+    live: "The portal is live and selling plans from KES 10 for an hour to KES 600 for 30 days.",
   },
   {
     slug: "roberts-collections",
@@ -128,4 +180,10 @@ export const projects: Project[] = [
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+/** The next three projects after this one, wrapping round to the start. */
+export function getOtherProjects(slug: string) {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return [...projects.slice(index + 1), ...projects.slice(0, index)].slice(0, 3);
 }

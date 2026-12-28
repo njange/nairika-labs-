@@ -21,7 +21,7 @@ export function BrowserFrame({
       </div>
       <img
         src={project.image}
-        alt={`Home page of the ${project.name} website`}
+        alt={`Screenshot of the ${project.name} website`}
         width={1200}
         height={750}
         loading={eager ? "eager" : "lazy"}

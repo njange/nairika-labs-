@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { BrowserFrame, ProjectCard, WorkCta } from "../components/work";
-import { getProject, projects } from "../lib/projects";
+import { getOtherProjects, getProject } from "../lib/projects";
 
 export const Route = createFileRoute("/work/$projectId")({
   loader: ({ params }) => {
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/work/$projectId")({
 
 function CaseStudyPage() {
   const project = Route.useLoaderData();
-  const others = projects.filter((item) => item.slug !== project.slug);
+  const others = getOtherProjects(project.slug);
 
   return (
     <main className="work-page">
@@ -62,7 +62,7 @@ function CaseStudyPage() {
       <section className="case-body section-pad">
         <dl className="case-facts">
           <div>
-            <dt>Client</dt>
+            <dt>Project</dt>
             <dd>{project.name}</dd>
           </div>
           <div>

@@ -6,7 +6,7 @@ import { projects } from "../lib/projects";
 
 const title = "Our Work | Nairika Labs Services";
 const description =
-  "Online stores and websites Nairika Labs has built for businesses in Kenya: Prime Watches, Roberts Collections, Mosi Naturals and Githuo & Company Advocates.";
+  "Online stores, websites and billing software Nairika Labs has built for businesses in Kenya, including Prime Watches, Thedi Advisors, Mtaani Wi-Fi and Githuo & Company Advocates.";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -34,11 +34,11 @@ function WorkPage() {
           </ol>
         </nav>
         <h1>
-          Websites and stores <em>we’ve delivered</em>
+          Websites, stores and systems <em>we’ve delivered</em>
         </h1>
         <p>
-          Online shops, a beauty brand and a law firm. Every project here is live, so you can open
-          it and try it for yourself.
+          Online shops, a law firm, a financial advisor and Wi-Fi billing software. Every project
+          here is live, so you can open it and see for yourself.
         </p>
       </section>
 
